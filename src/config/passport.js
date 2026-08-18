@@ -1,3 +1,4 @@
+
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import { Strategy as FacebookStrategy } from "passport-facebook";
@@ -105,7 +106,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: process.env.GOOGLE_YOUTUBE_CALLBACK_URL || "http://localhost:5000/api/v1/social-media/callback/youtube",
+      callbackURL: process.env.GOOGLE_YOUTUBE_CALLBACK_URL || "http://localhost:5000/api/social/connect/youtube/callback",
       passReqToCallback: true,
       proxy: true,
     },
@@ -134,7 +135,7 @@ passport.use(
     {
       clientID: process.env.FACEBOOK_APP_ID,
       clientSecret: process.env.FACEBOOK_APP_SECRET,
-      callbackURL: process.env.FACEBOOK_META_CALLBACK_URL || process.env.META_CALLBACK_URL || "http://localhost:5000/api/v1/social-media/callback/meta",
+      callbackURL: process.env.META_CALLBACK_URL || "http://localhost:5000/api/social/connect/meta/callback",
       profileFields: ["id", "displayName", "photos"],
       passReqToCallback: true,
       proxy: true,
@@ -164,7 +165,7 @@ passport.use(
       clientSecret: process.env.LINKEDIN_CLIENT_SECRET,
       callbackURL:
         process.env.LINKEDIN_CALLBACK_URL ||
-        "http://localhost:5000/api/v1/social-media/callback/linkedin",
+        "http://localhost:5000/api/social/callback/linkedin",
       scope: ["openid", "profile", "email", "w_member_social"],
       scopeSeparator: " ",
 
